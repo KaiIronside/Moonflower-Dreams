@@ -29,7 +29,7 @@ button:focus-visible{outline:2px solid var(--cyan)}
 <canvas id="c" width="960" height="600"></canvas>
 <div class="ov" id="menu"><div class="box">
 <h1>MOONKEEPER</h1><p class="sub">Khu vườn nở lúc nửa đêm</p>
-<div id="uname" style="margin-bottom:10px;color:#a99bd6"></div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><button id="bNew" disabled>Bắt đầu mới</button><button id="bCont" disabled>Tiếp tục</button>
+<div id="uname" style="margin-bottom:10px;color:#a99bd6">Đang kết nối Firebase…</div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><button id="bNew" disabled>Bắt đầu mới</button><button id="bCont" disabled>Tiếp tục</button>
 <div class="help">WASD / mũi tên: di chuyển · Shift: Spirit Dash<br>E: tương tác (trồng, tưới, thu hoạch, trò chuyện)<br>Space: Moon Blessing (2 ánh trăng) · 1/2/3: chọn hạt<br>K: ngoại hình cáo · N: thành quả · J: nhắn Kai (đứng dưới tán cây ở khu vườn) · F: Moonlight Sense (lộ vật ẩn) · U hoặc vào nhà: cửa hàng · 1–5: chọn hạt · M: âm thanh<br>Đi tới mép trái/phải (phần dưới màn hình) để đổi khu vực</div>
 </div></div>
 <div class="ov" id="shop"><div class="box" style="min-width:380px;max-height:90vh;overflow:auto"><h1 style="font-size:30px">Ngôi nhà của người giữ vườn</h1><div id="items"></div><button id="bClose" style="margin-top:14px">Đóng (Esc)</button></div></div>
@@ -325,10 +325,10 @@ function feed(id){const nm=id=='grey'?'Thỏ xám':'Thỏ nơ hồng';if(S.pm[id
  S.car--;S.pm[id]=mealId();S.meals=(S.meals||0)+1;S.ml+=3;if(Math.random()<.3){S.dust++;say(nm+' ăn ngon lành, để lại +3 ánh trăng và +1 bụi!')}else say(nm+' ăn ngon lành, để lại +3 ánh trăng.');pluck(880,.08);burst(PETX[id=='grey'?0:1],455,10,'#ffd0e0');save()}
 function pickQuote(){if(S.qDay!=S.day){S.qDay=S.day;S.owlQ=QUOTES[Math.random()*QUOTES.length|0]}}
 let authDone=0;const uname=document.getElementById('uname'),bLogin=document.getElementById('bLogin'),bOut=document.getElementById('bOut'),bNewEl=document.getElementById('bNew');
-window.onAuth=(u,save,q)=>{authDone=1;cloudSave=save;if(q&&q.length)QUOTES=q;const cfg=window.FB&&FB.configured,need=cfg&&!u;
- uname.textContent=u?'Xin chào, '+(u.displayName||u.email):cfg?'Hãy đăng nhập để chơi':'Chế độ offline (chưa cấu hình Firebase)';
- bLogin.style.display=need?'inline-block':'none';bOut.style.display=u?'inline-block':'none';bNewEl.disabled=need;bCont.disabled=need||!load()};
-bLogin.onclick=()=>FB.login().catch(e=>alert('Đăng nhập thất bại: '+e.message));bOut.onclick=()=>FB.logout();
+window.onAuth=(u,save,q,err)=>{authDone=1;cloudSave=save;if(q&&q.length)QUOTES=q;const cfg=window.FB&&FB.configured,need=cfg&&!u;
+ uname.textContent=u?'Xin chào, '+(u.displayName||u.email):err?'Lỗi Firebase: '+err:!window.FB?'Không tải được Firebase (mạng hoặc trình chặn quảng cáo?). Đang chơi offline.':!cfg?'Chưa dán firebaseConfig vào index.html. Đang chơi offline.':'Hãy đăng nhập để chơi';
+ bLogin.style.display=u?'none':'inline-block';bOut.style.display=u?'inline-block':'none';bNewEl.disabled=need;bCont.disabled=need||!load()};
+bLogin.onclick=()=>{if(!(window.FB&&FB.configured))return alert('Chưa cấu hình Firebase: hãy dán firebaseConfig (apiKey, authDomain, projectId, appId) vào cuối file index.html rồi tải lại.');FB.login().catch(e=>alert('Đăng nhập thất bại: '+e.message))};bOut.onclick=()=>FB.logout();
 window.onMsgs=m=>{msgs=m;lastDevAt=Math.max(0,...m.filter(x=>x.from=='dev').map(x=>x.at));if(chatOpen()){markSeen();renderChat()}else if(state=='play'&&unread())say('Chim ưng của Kai mang thư tới! Đến gốc cây và nhấn J.',7)};
 const infoEl=document.getElementById('info'),infoOpen=()=>infoEl.style.display=='flex';
 function closeInfo(){infoEl.style.display='none'}
@@ -388,7 +388,7 @@ const firebaseConfig = {
 };
 // =======================================================================================================
 const FB=window.FB={ok:false,configured:!cfg.apiKey.startsWith("YOUR_")};
-if(FB.configured){
+if(FB.configured){try{
  const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);let uid=null,unsub=null;
  Object.assign(FB,{
   login:()=>signInWithPopup(auth,new GoogleAuthProvider()),logout:()=>signOut(auth),
@@ -400,5 +400,5 @@ if(FB.configured){
    try{q=(await getDocs(collection(db,'quotes'))).docs.map(d=>d.data().text).filter(Boolean)}catch(e){}
    unsub=onSnapshot(query(collection(db,'users',uid,'messages'),orderBy('at')),snap=>window.onMsgs&&window.onMsgs(snap.docs.map(d=>{const x=d.data();return{from:x.from,text:x.text,at:x.at?x.at.toMillis():Date.now()}})))}
   window.onAuth&&window.onAuth(u,save,q)})
-}else window.onAuth&&window.onAuth(null,null,[]);
+}catch(e){console.error(e);window.onAuth&&window.onAuth(null,null,[],e.message)}}else window.onAuth&&window.onAuth(null,null,[]);
 </script></body></html>
