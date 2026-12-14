@@ -444,12 +444,44 @@ function botanicalSoil(mode){return botanicalSprite('soil:'+mode,86,42,c=>{
 function drawBotanicalBed(x,y,p,locked=false){g.drawImage(botanicalSoil(locked?'locked':p?(p.w>0?'wet':'dry'):'empty'),x-43,y-15,86,42)}
 function botanicalStem(type){return botanicalSprite('stem:'+type,70,76,c=>{
  const a=BOTANY[type];c.translate(0,25);c.lineCap='round';
- c.strokeStyle='#264d55';c.lineWidth=3.6;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-14,4,-29,0,-48);c.stroke();
- c.strokeStyle=botanicalGradient(c,-3,0,3,-48,[[0,'#538b78'],[1,a.stem]]);c.lineWidth=2.15;c.stroke();
- botanicalLeaf(c,-1,-10,-1.05,23,6.5);botanicalLeaf(c,1,-19,1.04,24,6.5);
- if(type==='quynh'){botanicalLeaf(c,-.4,-28,-1.02,20,4.6);botanicalLeaf(c,1,-32,1.02,17,4.5)}
- else if(type==='dream'){botanicalLeaf(c,-.3,-27,-1.2,18,5.2);botanicalLeaf(c,1,-32,.95,14,4.2)}
- else botanicalLeaf(c,-.2,-31,-.78,14,4);
+ const leafLight=type==='star'?'#c9e39f':type==='dream'?'#b8dcc7':type==='bell'?'#a8dac9':type==='quynh'?'#b8dfb2':'#abd8bc';
+ const leafDark=type==='star'?'#486c35':type==='dream'?'#3f6a63':type==='bell'?'#3c6f6d':type==='quynh'?'#416846':'#3a655c';
+ const budTint=type==='quynh'?'#d7e8c8':type==='dream'?'#c7e3d9':'#cfe7d4';
+ // Main stem with a darker woody back, luminous center and a thin highlight.
+ c.strokeStyle='rgba(20,45,47,.40)';c.lineWidth=5.2;c.beginPath();c.moveTo(.5,1);c.bezierCurveTo(-5,-13,6,-30,1,-50);c.stroke();
+ c.strokeStyle=botanicalGradient(c,-5,1,4,-50,[[0,'#446c5f'],[.25,'#578975'],[.68,a.stem],[1,'#bfe3cd']]);c.lineWidth=3.2;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-4,-13,5,-30,0,-50);c.stroke();
+ c.strokeStyle='rgba(238,255,244,.52)';c.lineWidth=1.15;c.beginPath();c.moveTo(-.8,-1);c.bezierCurveTo(-2,-13,1,-29,-.5,-45);c.stroke();
+ // A soft side shoot makes the plant feel more organic.
+ c.strokeStyle='rgba(54,103,84,.72)';c.lineWidth=1.45;c.beginPath();
+ if(type==='bell')c.moveTo(-1,-18),c.quadraticCurveTo(-9,-24,-13,-34);
+ else if(type==='quynh')c.moveTo(1,-21),c.quadraticCurveTo(10,-28,12,-37);
+ else c.moveTo(-1,-20),c.quadraticCurveTo(-8,-26,-10,-34);
+ c.stroke();
+ // Richer, layered leaves with varied sizes.
+ botanicalLeaf(c,-2,-9,-1.12,24,7.2,leafLight,leafDark);
+ botanicalLeaf(c,2,-18,1.06,25,7.1,leafLight,leafDark);
+ if(type==='quynh'){
+  botanicalLeaf(c,-4,-24,-1.08,20,5.2,'#c6dfb6','#55704f');
+  botanicalLeaf(c,4,-31,1.04,19,5,'#d8ebb8','#597253');
+  botanicalLeaf(c,-9,-33,-1.35,11,3.3,'#cfe6bd','#60785b');
+ }else if(type==='dream'){
+  botanicalLeaf(c,-4,-26,-1.22,19,5.5,'#b7dacc','#446764');
+  botanicalLeaf(c,4,-32,.92,15,4.3,'#c8ead6','#4f726c');
+  botanicalLeaf(c,-10,-33,-1.5,10,3.2,'#d9efe4','#577771');
+ }else if(type==='star'){
+  botanicalLeaf(c,-3,-29,-.92,15,4.8,'#d6e8a3','#55733f');
+  botanicalLeaf(c,9,-31,1.32,12,3.7,'#dbeaa7','#607b48');
+ }else if(type==='bell'){
+  botanicalLeaf(c,-3,-30,-.82,15,4.4,'#bce0d4','#436e69');
+  botanicalLeaf(c,-13,-35,-1.52,11,3.2,'#c7e8de','#4c7874');
+ }else{
+  botanicalLeaf(c,-2,-30,-.78,14,4.2,leafLight,leafDark);
+  botanicalLeaf(c,8,-33,1.28,10,3.3,'#d2e8d8','#52786b');
+ }
+ // Sepals under the bloom so the flower head feels attached and finished.
+ for(const side of [-1,1]) botanicalLeaf(c,side*2,-43,side<0?-0.42:0.42,9,2.5,budTint,leafDark);
+ botanicalLeaf(c,0,-45,0,8.5,2.3,'#e6f3e8','#567061');
+ botanicalEllipse(c,0,-46.5,2.2,1.4,'rgba(239,250,242,.35)');
 })}
 function botanicalBud(type){return botanicalSprite('bud:'+type,48,48,c=>{
  const a=BOTANY[type];const tall=type==='quynh'?14:11;
