@@ -430,19 +430,60 @@ function scenery(){const a=S.area;if(a==0){g.fillStyle='#2a2230';g.fillRect(608,
  if(a==3){g.fillStyle='#fff';for(let i=0;i<60;i++){g.globalAlpha=.3+.4*Math.sin(T+i*7);g.fillRect((i*137)%W,(i*71)%180,1.6,1.6)}g.globalAlpha=1;
   moonDraw(g,480,110,100,phase());glow(480,130,360,.9,'230,235,255');g.fillStyle='#22285e';g.fillRect(0,190,W,H);g.fillStyle='#3a4290';g.fillRect(0,184,W,8);
   g.fillStyle='#5a62b0';g.fillRect(455,205,50,27);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(480,185);g.lineTo(490,205);g.lineTo(470,205);g.fill();glow(480,200,S.end?200:70,S.end?.9:.4,'220,235,255')}}
+// Original vector plush sprites. No external images or save-schema changes.
+const BUNNY_PALETTES={
+ grey:{light:'#f0f1ee',fur:'#d6d9d8',shade:'#a9b0b5',ear:'#bfc5c8',inner:'#d9b8bd',belly:'#e9eae6',line:'#858e99',cheek:'rgba(221,153,168,.52)'},
+ pink:{light:'#fff3e2',fur:'#e9d4b9',shade:'#c1a48b',ear:'#d3b89f',inner:'#e8b5b8',belly:'#f8e8d3',line:'#a58e7b',cheek:'rgba(231,151,163,.56)'}
+};
+function drawPlushBunny(x,y,id,time,k=0,hop=0){
+ const p=BUNNY_PALETTES[id]||BUNNY_PALETTES.grey;
+ g.save();g.translate(x,y);g.scale(1-hop*.011,1+hop*.018);
+ // Soft outlines and rounded, shaded volumes.
+ const oval=(cx,cy,rx,ry,fill,rot=0,outline=false)=>{g.beginPath();g.ellipse(cx,cy,rx,ry,rot,0,Math.PI*2);g.fillStyle=fill;g.fill();if(outline){g.strokeStyle=p.line;g.lineWidth=.65;g.stroke()}};
+ const fur=(cx,cy,r)=>{const v=g.createRadialGradient(cx-r*.30,cy-r*.4,r*.08,cx,cy,r);v.addColorStop(0,p.light);v.addColorStop(.57,p.fur);v.addColorStop(1,p.shade);return v};
+ // Two floppy ears, with an inner velvet panel. They gently sway as the rabbit hops.
+ for(const side of [-1,1]){
+  g.save();g.translate(side*11,-22);g.scale(side,1);g.rotate(Math.sin(time*2+k+side)*.035-hop*.018);
+  g.beginPath();g.moveTo(-4,-3);g.bezierCurveTo(4,-10,13,-5,15,8);g.bezierCurveTo(17,19,13,32,7,32);g.bezierCurveTo(1,32,0,23,1,13);g.bezierCurveTo(2,6,-5,2,-4,-3);g.closePath();g.fillStyle=fur(5,9,27);g.fill();g.strokeStyle=p.line;g.lineWidth=.65;g.stroke();
+  g.beginPath();g.moveTo(5,4);g.bezierCurveTo(10,5,13,18,10,25);g.bezierCurveTo(7,30,4,23,5,15);g.bezierCurveTo(5,10,3,6,5,4);g.closePath();g.fillStyle=p.inner;g.globalAlpha=.76;g.fill();g.restore();
+ }
+ // Fluffy body, small arms, generous feet and a cotton tail.
+ oval(14,5,6.8,6.2,p.belly,.2,true);
+ oval(0,3.5,14.2,15,fur(0,3,18),0,true);
+ oval(0,6,10,10.5,p.belly);
+ oval(-11,4.5,5.1,10.5,fur(-11,4,12),.34,true);
+ oval(11,4.5,5.1,10.5,fur(11,4,12),-.34,true);
+ oval(-8.5,15,8.2,6.2,fur(-8,15,10),-.14,true);
+ oval(8.5,15,8.2,6.2,fur(8,15,10),.14,true);
+ // Large round head with subtle cheek patches and little muzzle.
+ oval(0,-15,15.8,14.3,fur(0,-15,18),0,true);
+ oval(-9,-10,3.4,2,p.cheek,-.15);oval(9,-10,3.4,2,p.cheek,.15);
+ oval(-3,-8.8,4.2,3.3,p.belly);oval(3,-8.8,4.2,3.3,p.belly);
+ const blink=((time+k*1.8)%4.8)>4.62;
+ for(const side of [-1,1]){const ex=side*6.9;if(blink){g.beginPath();g.moveTo(ex-2,-16.2);g.quadraticCurveTo(ex,-14.7,ex+2,-16.2);g.strokeStyle='#3b303b';g.lineWidth=1.15;g.lineCap='round';g.stroke()}else{oval(ex,-16.7,2.6,3.1,'#302a35');oval(ex-.75,-17.7,.87,.91,'#fffdf9');oval(ex+.8,-15.6,.37,.4,'#a49eab')}}
+ g.beginPath();g.moveTo(-2.9,-12);g.quadraticCurveTo(0,-13,2.9,-12);g.quadraticCurveTo(2.4,-9.6,0,-9);g.quadraticCurveTo(-2.4,-9.6,-2.9,-12);g.closePath();g.fillStyle='#db98a3';g.fill();
+ g.beginPath();g.moveTo(0,-9);g.lineTo(0,-7.5);g.quadraticCurveTo(-1.8,-5.8,-3.1,-7.2);g.moveTo(0,-7.5);g.quadraticCurveTo(1.8,-5.8,3.1,-7.2);g.strokeStyle='#866876';g.lineWidth=.7;g.lineCap='round';g.stroke();
+ // The cream rabbit keeps its pink bow; satin loops, folds and split tails.
+ if(id==='pink'){
+  g.save();g.translate(16,-30);g.rotate(.16+Math.sin(time*2+k)*.035);g.scale(.83,.83);
+  const satin=g.createRadialGradient(-3,-5,.4,0,0,13);satin.addColorStop(0,'#ffe1e9');satin.addColorStop(.55,'#ec9eb8');satin.addColorStop(1,'#bd668e');
+  const ribbon=()=>{g.fillStyle=satin;g.fill();g.strokeStyle='#a65d83';g.lineWidth=.7;g.stroke()};
+  for(const side of [-1,1]){g.save();g.scale(side,1);
+   g.beginPath();g.moveTo(0,1);g.quadraticCurveTo(3,4,6.7,12.3);g.lineTo(2.5,10.3);g.lineTo(.4,13.6);g.quadraticCurveTo(-.4,7,-2.1,2.1);g.closePath();ribbon();
+   g.beginPath();g.moveTo(0,-1.1);g.bezierCurveTo(3,-4.9,10.3,-7.5,11.3,-3.8);g.bezierCurveTo(12.1,0.1,10.8,5,7.1,4.4);g.quadraticCurveTo(3.6,3.9,0,1.1);g.closePath();ribbon();
+   g.beginPath();g.moveTo(2,-.5);g.quadraticCurveTo(6,-3.1,8.5,-2.8);g.strokeStyle='rgba(255,239,245,.82)';g.lineWidth=.9;g.stroke();
+   g.beginPath();g.moveTo(2,.8);g.quadraticCurveTo(5.7,2.9,8.3,2.4);g.strokeStyle='#c67b9d';g.lineWidth=.65;g.stroke();g.restore();}
+  oval(0,0,3.2,3.7,'#edabc2',-.15);oval(-.7,-1.1,1.25,1.4,'#ffe1eb',-.2);g.restore();
+ }
+ g.restore();
+}
 function npcs(){const a=S.area;
  if(a==0&&S.hutch){g.fillStyle='#6b5a4a';g.fillRect(840,405,48,34);g.fillStyle='#8a7260';g.beginPath();g.moveTo(834,407);g.lineTo(864,386);g.lineTo(894,407);g.fill();g.fillStyle='#1a1424';g.fillRect(855,418,18,21);
-  ['grey','pink'].forEach((id,k)=>{if(!S.pets[id])return;const x=PETX[k]+Math.sin(T*.7+k*3)*10,y=470-Math.max(0,Math.sin(T*2.2+k*2))*5;
-   const fur=id=='grey'?'#d9dce0':'#ecd9c7',ear=id=='grey'?'#c9ced4':'#e3ccb8',paw=id=='grey'?'#e6e8eb':'#f3e4d7',inner='#f3cfd3',eye='#1f1f24';
-   g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,478,13,4.5,0,0,7);g.fill();
-   g.fillStyle=fur;g.beginPath();g.ellipse(x,y,13,10,0,0,7);g.fill();
-   g.fillStyle=ear;g.beginPath();g.arc(x+11,y-6,7,0,7);g.fill();
-   g.beginPath();g.ellipse(x+8,y-19,3,9,-.2,0,7);g.ellipse(x+14,y-19,3,9,.2,0,7);g.fill();
-   g.fillStyle=paw;g.beginPath();g.arc(x-12,y+1,4.2,0,7);g.fill();
-   g.fillStyle=inner;g.beginPath();g.moveTo(x+15,y-7);g.lineTo(x+19,y-5);g.lineTo(x+15,y-3);g.fill();
-   g.fillStyle=eye;g.fillRect(x+13,y-8,2,2);
-   if(id=='pink'){g.fillStyle='#efb7c2';g.beginPath();g.moveTo(x+11,y-14);g.lineTo(x+4,y-19);g.lineTo(x+4,y-9);g.moveTo(x+11,y-14);g.lineTo(x+18,y-19);g.lineTo(x+18,y-9);g.fill();g.beginPath();g.arc(x+11,y-14,2.2,0,7);g.fill()}
-   if(S.pm[id]!=mealId()){g.fillStyle='#ffd27a';g.font='bold 18px serif';g.fillText('!',x-2,y-34)}glow(x,y,42,.28,id=='grey'?'235,240,245':'255,236,228')})}
+  ['grey','pink'].forEach((id,k)=>{if(!S.pets[id])return;const x=PETX[k]+Math.sin(T*.7+k*3)*8,hop=Math.pow(Math.max(0,Math.sin(T*1.8+k*2)),6)*4,y=470-hop;
+   g.fillStyle='rgba(0,0,0,.27)';g.beginPath();g.ellipse(x,486,18-hop*.5,4.5,0,0,7);g.fill();
+   drawPlushBunny(x,y,id,T,k,hop);
+   if(S.pm[id]!=mealId()){g.save();g.fillStyle='#ffe4ad';g.font='bold 16px serif';g.textAlign='center';g.fillText('!',x,y-39+Math.sin(T*2+k)*1.5);g.restore()}
+   glow(x,y-8,58,.54,id=='grey'?'225,233,250':'255,232,207')})}
  const dr=(id,c,vis)=>{if(!vis)return;const[x,y]=NP[id];g.fillStyle=c;
   if(id=='rab'){g.beginPath();g.ellipse(x,y,11,9,0,0,7);g.fill();g.beginPath();g.ellipse(x-4,y-16,3,9,0,0,7);g.ellipse(x+4,y-16,3,9,0,0,7);g.fill()}
   else if(id=='fc'){g.beginPath();g.arc(x,y,9,0,7);g.fill();g.fillStyle='#ffe9a8';g.fillRect(x-3,y-3,6,6)}
