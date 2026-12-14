@@ -54,7 +54,7 @@ body[data-touch="1"] #touchControls{display:flex!important}
 <canvas id="c" width="960" height="600"></canvas>
 <div class="ov" id="menu"><div class="box">
 <h1>MOONKEEPER</h1><p class="sub">Khu vườn nở lúc nửa đêm</p>
-<div id="uname" style="margin-bottom:10px;color:#a99bd6">Đang kết nối Firebase…</div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><div id="nameSetup" class="nameSetup" hidden><label for="playerName">Tên người giữ vườn</label><input class="nameInput" id="playerName" type="text" maxlength="80" autocomplete="off" placeholder="Em muốn được gọi là gì?" aria-describedby="nameHelp nameError"><small id="nameHelp" style="color:#b5bde6">2–20 ký tự · có thể dùng tiếng Việt.</small><div id="nameError" class="nameError" role="status" aria-live="polite"></div></div><button id="bNew" hidden disabled>Bắt đầu mới</button><button id="bCont" hidden disabled>Tiếp tục</button><div id="syncStatus" role="status" aria-live="polite"></div><div id="syncChoice" hidden><div id="syncChoiceText"></div><button id="useLocal">Giữ bản trên máy</button><button id="useCloud">Dùng bản cloud</button></div><button id="bRetry" hidden>Thử kết nối lại</button>
+<div id="uname" style="margin-bottom:10px;color:#a99bd6">Đang kết nối Firebase…</div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><div id="nameSetup" class="nameSetup" hidden><label for="playerName">Tên người giữ vườn</label><input class="nameInput" id="playerName" type="text" maxlength="80" autocomplete="off" placeholder="Mah Quinn hôm nay muốn được gọi là gì?" aria-describedby="nameHelp nameError"><small id="nameHelp" style="color:#b5bde6">2–20 ký tự · có thể dùng tiếng Việt.</small><div id="nameError" class="nameError" role="status" aria-live="polite"></div></div><button id="bNew" hidden disabled>Bắt đầu mới</button><button id="bCont" hidden disabled>Tiếp tục</button><div id="syncStatus" role="status" aria-live="polite"></div><div id="syncChoice" hidden><div id="syncChoiceText"></div><button id="useLocal">Giữ bản trên máy</button><button id="useCloud">Dùng bản cloud</button></div><button id="bRetry" hidden>Thử kết nối lại</button>
 <div class="help">WASD / mũi tên: di chuyển · Shift: Spirit Dash<br>E: tương tác (trồng, tưới, thu hoạch, trò chuyện)<br>Space: Moon Blessing (2 ánh trăng) · 1–6: chọn hạt<br>K: ngoại hình, đổi tên và âm thanh · N: thành quả · J: nhắn Kai (đứng dưới tán cây ở khu vườn) · F: Moonlight Sense (lộ vật ẩn) · U hoặc vào nhà: cửa hàng · M: âm thanh<br>Đi tới mép trái/phải (phần dưới màn hình) để đổi khu vực</div>
 <div class="soundSettings"><label for="menuMusic">Nhạc nền <span id="menuMusicValue">65%</span></label><input id="menuMusic" type="range" min="0" max="100" value="65" step="5"><button id="menuMute" type="button">Tắt âm thanh (M)</button><small style="display:block">Nhạc bắt đầu khi vào vườn.</small></div>
 </div></div>
@@ -339,8 +339,8 @@ function renderShop(){const it=[
  ['Hạt Hoa Quỳnh','Nở 21h–3h30, cho ánh trăng lớn',()=>S.ml>=5&&S.dew>=4,()=>{S.ml-=5;S.dew-=4;S.seeds.quynh++},'5 ánh trăng + 4 sương'],
  ['Hạt cà rốt (x2)','Trồng để cho thỏ ăn',()=>S.ml>=2,()=>{S.ml-=2;S.seeds.carrot+=2},'2 ánh trăng'],
  ['Chuồng thỏ',S.hutch?'Đã xây ở góc đông khu vườn':'Cần có chuồng trước khi nuôi thỏ',()=>!S.hutch&&S.ml>=30,()=>{S.ml-=30;S.hutch=1},'30 ánh trăng'],
- ['Thỏ xám',S.pets.grey?'Đã nuôi':'Ăn 3 bữa mỗi ngày (6h, 12h, 18h)',()=>S.hutch&&!S.pets.grey&&S.ml>=20,()=>{S.ml-=20;S.pets.grey=1},'20 ánh trăng'],
- ['Thỏ xám hồng cài nơ',S.pets.pink?'Đã nuôi':'Ăn 3 bữa mỗi ngày (6h, 12h, 18h)',()=>S.hutch&&!S.pets.pink&&S.ml>=25,()=>{S.ml-=25;S.pets.pink=1},'25 ánh trăng'],
+ ['Thỏ sương bạc',S.pets.grey?'Đã nuôi':'Ăn 3 bữa mỗi ngày (6h, 12h, 18h)',()=>S.hutch&&!S.pets.grey&&S.ml>=20,()=>{S.ml-=20;S.pets.grey=1},'20 ánh trăng'],
+ ['Thỏ kem nơ hồng',S.pets.pink?'Đã nuôi':'Ăn 3 bữa mỗi ngày (6h, 12h, 18h)',()=>S.hutch&&!S.pets.pink&&S.ml>=25,()=>{S.ml-=25;S.pets.pink=1},'25 ánh trăng'],
  ['Hạt Sao Hạ','Lớn nhanh khi trăng sáng hoặc ở Sân Thiên Thể',()=>S.ml>=8&&S.mw>=1,()=>{S.ml-=8;S.mw--;S.seeds.star++},'8 ánh trăng + 1 nước trăng'],
  ['Hạt Lan Mộng','Cho tinh chất giấc mơ, thu hút linh hồn',()=>S.ml>=6&&S.mw>=2,()=>{S.ml-=6;S.mw-=2;S.seeds.dream++},'6 ánh trăng + 2 nước trăng'],
  ['Mở Hồ Bạc',S.un[1]?'Đã mở':'Cổng phía đông khu vườn',()=>!S.un[1]&&S.ml>=25,()=>{S.ml-=25;S.un[1]=1},'25 ánh trăng'],
@@ -424,10 +424,16 @@ function scenery(){const a=S.area;if(a==0){g.fillStyle='#2a2230';g.fillRect(608,
 function npcs(){const a=S.area;
  if(a==0&&S.hutch){g.fillStyle='#6b5a4a';g.fillRect(840,405,48,34);g.fillStyle='#8a7260';g.beginPath();g.moveTo(834,407);g.lineTo(864,386);g.lineTo(894,407);g.fill();g.fillStyle='#1a1424';g.fillRect(855,418,18,21);
   ['grey','pink'].forEach((id,k)=>{if(!S.pets[id])return;const x=PETX[k]+Math.sin(T*.7+k*3)*10,y=470-Math.max(0,Math.sin(T*2.2+k*2))*5;
-   g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x,478,12,4,0,0,7);g.fill();g.fillStyle=id=='grey'?'#9c9ca8':'#d0adb8';g.beginPath();g.ellipse(x,y,13,10,0,0,7);g.fill();g.beginPath();g.arc(x+11,y-6,7,0,7);g.fill();g.beginPath();g.ellipse(x+8,y-19,3,9,-.2,0,7);g.ellipse(x+14,y-19,3,9,.2,0,7);g.fill();
-   g.fillStyle='#fff';g.beginPath();g.arc(x-12,y+1,4,0,7);g.fill();g.fillStyle='#222';g.fillRect(x+13,y-8,2,2);
-   if(id=='pink'){g.fillStyle='#ffb7d5';g.beginPath();g.moveTo(x+11,y-14);g.lineTo(x+4,y-19);g.lineTo(x+4,y-9);g.moveTo(x+11,y-14);g.lineTo(x+18,y-19);g.lineTo(x+18,y-9);g.fill();g.beginPath();g.arc(x+11,y-14,2.2,0,7);g.fill()}
-   if(S.pm[id]!=mealId()){g.fillStyle='#ffd27a';g.font='bold 18px serif';g.fillText('!',x-2,y-34)}glow(x,y,40,.3,'255,230,240')})}
+   const fur=id=='grey'?'#d9dce0':'#ecd9c7',ear=id=='grey'?'#c9ced4':'#e3ccb8',paw=id=='grey'?'#e6e8eb':'#f3e4d7',inner='#f3cfd3',eye='#1f1f24';
+   g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,478,13,4.5,0,0,7);g.fill();
+   g.fillStyle=fur;g.beginPath();g.ellipse(x,y,13,10,0,0,7);g.fill();
+   g.fillStyle=ear;g.beginPath();g.arc(x+11,y-6,7,0,7);g.fill();
+   g.beginPath();g.ellipse(x+8,y-19,3,9,-.2,0,7);g.ellipse(x+14,y-19,3,9,.2,0,7);g.fill();
+   g.fillStyle=paw;g.beginPath();g.arc(x-12,y+1,4.2,0,7);g.fill();
+   g.fillStyle=inner;g.beginPath();g.moveTo(x+15,y-7);g.lineTo(x+19,y-5);g.lineTo(x+15,y-3);g.fill();
+   g.fillStyle=eye;g.fillRect(x+13,y-8,2,2);
+   if(id=='pink'){g.fillStyle='#efb7c2';g.beginPath();g.moveTo(x+11,y-14);g.lineTo(x+4,y-19);g.lineTo(x+4,y-9);g.moveTo(x+11,y-14);g.lineTo(x+18,y-19);g.lineTo(x+18,y-9);g.fill();g.beginPath();g.arc(x+11,y-14,2.2,0,7);g.fill()}
+   if(S.pm[id]!=mealId()){g.fillStyle='#ffd27a';g.font='bold 18px serif';g.fillText('!',x-2,y-34)}glow(x,y,42,.28,id=='grey'?'235,240,245':'255,236,228')})}
  const dr=(id,c,vis)=>{if(!vis)return;const[x,y]=NP[id];g.fillStyle=c;
   if(id=='rab'){g.beginPath();g.ellipse(x,y,11,9,0,0,7);g.fill();g.beginPath();g.ellipse(x-4,y-16,3,9,0,0,7);g.ellipse(x+4,y-16,3,9,0,0,7);g.fill()}
   else if(id=='fc'){g.beginPath();g.arc(x,y,9,0,7);g.fill();g.fillStyle='#ffe9a8';g.fillRect(x-3,y-3,6,6)}
@@ -508,7 +514,7 @@ const PETX=[820,905];
 const ACH=[['bloom','Đêm đầu tiên','Thu hoạch Hoa Quỳnh đầu tiên',()=>S.qn>=1],['owl','Lời hứa với Cú','Hoàn thành nhiệm vụ của Cú già',()=>S.q>=2],['pond','Mặt hồ bạc','Mở Hồ Bạc',()=>S.un[1]],['forest','Lối vào rừng','Mở Rừng Thì Thầm',()=>S.un[2]],['terr','Gần trăng hơn','Mở Sân Thiên Thể',()=>S.un[3]],['shr','Người giữ đền','Phục hồi cả 3 ngôi đền',()=>S.sh.every(x=>x)],['deer','Đường về nhà','Giúp Hươu lạc tìm nhà',()=>S.qd>=2],['fc','Bạn của đom đóm','Hoàn thành nhiệm vụ Người thu đom đóm',()=>S.qf>=2],['pet','Có bạn bên cạnh','Nuôi một chú thỏ',()=>S.pets.grey||S.pets.pink],['pets','Cả nhà thỏ','Nuôi cả hai chú thỏ',()=>S.pets.grey&&S.pets.pink],['meal','Bữa ăn ngoan','Cho thỏ ăn 10 bữa',()=>S.meals>=10],['full','Đêm trăng tròn','Sống qua đến đêm trăng tròn',()=>S.day>=5],['end','Người giữ vườn','Hoàn thành phần một',()=>S.end]];
 function checkAch(){ACH.forEach(([id,n,d,f])=>{if(!S.ach[id]&&f()){S.ach[id]=S.day;say('Thành quả: '+n,5);arp();save()}})}
 function mealId(){return S.t<6?(S.day-1)*3+2:S.day*3+(S.t>=18?2:S.t>=12?1:0)}
-function feed(id){const nm=id=='grey'?'Thỏ xám':'Thỏ nơ hồng';if(S.pm[id]==mealId())return say(nm+' đã no, lát nữa lại đói nhé.');if(S.car<1)return say('Cần cà rốt. Hãy trồng cà rốt trước.');
+function feed(id){const nm=id=='grey'?'Thỏ sương bạc':'Thỏ kem nơ hồng';if(S.pm[id]==mealId())return say(nm+' đã no, lát nữa lại đói nhé.');if(S.car<1)return say('Cần cà rốt. Hãy trồng cà rốt trước.');
  S.car--;S.pm[id]=mealId();S.meals=(S.meals||0)+1;S.ml+=3;if(Math.random()<.3){S.dust++;say(nm+' ăn ngon lành, để lại +3 ánh trăng và +1 bụi!')}else say(nm+' ăn ngon lành, để lại +3 ánh trăng.');pluck(880,.08);burst(PETX[id=='grey'?0:1],455,10,'#ffd0e0');save()}
 function pickQuote(){if(S.qDay!=S.day){S.qDay=S.day;S.owlQ=QUOTES[Math.random()*QUOTES.length|0]}}
 // ---------- auth UI / cloud sessions ----------
