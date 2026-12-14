@@ -29,11 +29,24 @@ button:focus-visible{outline:2px solid var(--cyan)}
 canvas#c{width:min(100vw,160vh);height:auto;max-height:100vh}
 .ov{padding:10px;box-sizing:border-box;z-index:10;overflow:auto}
 .ov .box{box-sizing:border-box;max-width:100%;max-height:calc(100dvh - 20px);overflow:auto}
+#menu .box{width:min(500px,100%);max-width:500px}
 #shop .box{min-width:0!important;width:min(460px,94vw)}
 #skin{z-index:11;box-sizing:border-box;max-width:calc(100vw - 20px);max-height:90dvh;overflow:auto}
 #syncStatus{min-height:20px;font-size:15px;color:#a99bd6;margin:6px 0;overflow-wrap:anywhere}
 #syncChoice button,#bRetry,#bLegacy{font-size:16px;padding:5px 14px}
 #syncChoice{background:#24294f;border:1px solid #a99bd655;border-radius:10px;padding:8px;margin:8px 0;font-size:17px}
+[hidden]{display:none!important}
+.nameSetup{margin:12px 0 8px;padding:12px;border:1px solid #a99bd655;border-radius:12px;background:#24294f66;text-align:left}
+.nameSetup label{display:block;font-size:19px;color:#f3f0e4;margin-bottom:5px}
+.nameInput{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid #c9d3ff77;border-radius:8px;background:#101638;color:#f3f0e4;font:inherit;font-size:20px;outline:none}
+.nameInput:focus{border-color:#8fd8e8}
+.nameError{font-size:14px;color:#ffb8c1;min-height:18px;overflow-wrap:anywhere}.nameError[data-ok="1"]{color:#b4d9c8}
+#skin .nameRow{display:block;margin-bottom:5px;font-size:17px}
+#skin .nameSave{display:flex;gap:5px;align-items:center}#skin .nameSave button{flex-shrink:0;padding:4px 10px;margin:0;font-size:16px}
+.soundSettings{border-top:1px solid #c9d3ff30;margin-top:10px;padding-top:8px;font-size:16px;color:#b5bde6}
+.soundSettings label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px!important}
+.soundSettings input{width:100%;accent-color:#a99bd6;cursor:pointer}
+.soundSettings button{font-size:15px;padding:4px 12px}
 #touchControls{display:none!important}
 body[data-touch="1"] #touchControls{display:flex!important}
 @media(max-width:600px){.box{padding:18px 16px}h1{font-size:32px}.help{font-size:14px}button{font-size:17px;padding:6px 14px}#chat .box{width:min(420px,94vw)!important;height:min(520px,90dvh)!important}#chatIn{min-width:0}#skin{right:8px}#touchControls{padding:0 8px!important;bottom:6px!important}#touchControls #joy{width:100px!important;height:100px!important}#touchControls .touchButtons{grid-template-columns:repeat(3,42px)!important;gap:4px!important}#touchControls button{width:42px!important;height:42px!important;font-size:17px}}
@@ -41,8 +54,9 @@ body[data-touch="1"] #touchControls{display:flex!important}
 <canvas id="c" width="960" height="600"></canvas>
 <div class="ov" id="menu"><div class="box">
 <h1>MOONKEEPER</h1><p class="sub">Khu vườn nở lúc nửa đêm</p>
-<div id="uname" style="margin-bottom:10px;color:#a99bd6">Đang kết nối Firebase…</div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><button id="bNew" disabled>Bắt đầu mới</button><button id="bCont" disabled>Tiếp tục</button><div id="syncStatus" role="status" aria-live="polite"></div><div id="syncChoice" hidden><div id="syncChoiceText"></div><button id="useLocal">Giữ bản trên máy</button><button id="useCloud">Dùng bản cloud</button></div><button id="bRetry" hidden>Thử kết nối lại</button><button id="bLegacy" hidden>Nhập bản lưu cũ (khách)</button>
-<div class="help">WASD / mũi tên: di chuyển · Shift: Spirit Dash<br>E: tương tác (trồng, tưới, thu hoạch, trò chuyện)<br>Space: Moon Blessing (2 ánh trăng) · 1–6: chọn hạt<br>K: ngoại hình cáo · N: thành quả · J: nhắn Kai (đứng dưới tán cây ở khu vườn) · F: Moonlight Sense (lộ vật ẩn) · U hoặc vào nhà: cửa hàng · M: âm thanh<br>Đi tới mép trái/phải (phần dưới màn hình) để đổi khu vực</div>
+<div id="uname" style="margin-bottom:10px;color:#a99bd6">Đang kết nối Firebase…</div><button id="bLogin" style="display:none">Đăng nhập bằng Google</button><button id="bOut" style="display:none">Đăng xuất</button><br><div id="nameSetup" class="nameSetup" hidden><label for="playerName">Tên người giữ vườn</label><input class="nameInput" id="playerName" type="text" maxlength="80" autocomplete="off" placeholder="Em muốn được gọi là gì?" aria-describedby="nameHelp nameError"><small id="nameHelp" style="color:#b5bde6">2–20 ký tự · có thể dùng tiếng Việt.</small><div id="nameError" class="nameError" role="status" aria-live="polite"></div></div><button id="bNew" hidden disabled>Bắt đầu mới</button><button id="bCont" hidden disabled>Tiếp tục</button><div id="syncStatus" role="status" aria-live="polite"></div><div id="syncChoice" hidden><div id="syncChoiceText"></div><button id="useLocal">Giữ bản trên máy</button><button id="useCloud">Dùng bản cloud</button></div><button id="bRetry" hidden>Thử kết nối lại</button>
+<div class="help">WASD / mũi tên: di chuyển · Shift: Spirit Dash<br>E: tương tác (trồng, tưới, thu hoạch, trò chuyện)<br>Space: Moon Blessing (2 ánh trăng) · 1–6: chọn hạt<br>K: ngoại hình, đổi tên và âm thanh · N: thành quả · J: nhắn Kai (đứng dưới tán cây ở khu vườn) · F: Moonlight Sense (lộ vật ẩn) · U hoặc vào nhà: cửa hàng · M: âm thanh<br>Đi tới mép trái/phải (phần dưới màn hình) để đổi khu vực</div>
+<div class="soundSettings"><label for="menuMusic">Nhạc nền <span id="menuMusicValue">65%</span></label><input id="menuMusic" type="range" min="0" max="100" value="65" step="5"><button id="menuMute" type="button">Tắt âm thanh (M)</button><small style="display:block">Nhạc bắt đầu khi vào vườn.</small></div>
 </div></div>
 <div class="ov" id="shop"><div class="box" style="min-width:380px;max-height:90vh;overflow:auto"><h1 style="font-size:30px">Ngôi nhà của người giữ vườn</h1><div id="items"></div><button id="bClose" style="margin-top:14px">Đóng (Esc)</button></div></div>
 <div class="ov" id="chat"><div class="box" style="width:min(420px,94vw);padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;height:min(520px,86vh);background:#0e0d13;border:1px solid #b3262e66">
@@ -50,9 +64,10 @@ body[data-touch="1"] #touchControls{display:flex!important}
 <div id="chatThread" style="flex:1;overflow:auto;padding:12px 14px"></div>
 <div style="display:flex;gap:8px;padding:10px;border-top:1px solid #b3262e55"><textarea id="chatIn" maxlength="500" rows="1" placeholder="Nhắn cho Kai… (Enter để gửi)" style="flex:1;resize:none;background:#17151d;color:#ece8e4;border:1px solid #ece8e455;border-radius:10px;padding:8px;font:inherit;font-size:18px"></textarea><button id="chatSend" style="margin:0;border-color:#b3262e;color:#ece8e4">Gửi</button></div></div></div>
 <div id="skin"><b style="font-size:22px">Ngoại hình cáo</b><canvas id="skinPrev" width="240" height="140" style="display:block;margin:8px auto;background:#161d4a;border-radius:8px"></canvas>
+<label class="nameRow" for="skinName">Tên người giữ vườn</label><div class="nameSave"><input class="nameInput" id="skinName" type="text" maxlength="80" autocomplete="off" aria-describedby="skinNameError"><button id="saveName" type="button">Lưu</button></div><div id="skinNameError" class="nameError" role="status" aria-live="polite"></div>
 <label>Màu lông <input type="color" id="sk_fur"></label><label>Chóp đuôi <input type="color" id="sk_tip"></label><label>Màu mắt <input type="color" id="sk_eye"></label>
 <label>Số đuôi <span><button id="sk_m">−</button> <b id="sk_n">1</b> <button id="sk_p">+</button></span></label>
-<div style="text-align:center"><button id="sk_r">Đặt lại</button><button id="sk_x">Xong (K)</button></div></div>
+<div style="text-align:center"><button id="sk_r">Đặt lại màu</button><button id="sk_x">Xong (K)</button></div><div class="soundSettings"><label for="skinMusic">Nhạc nền <span id="skinMusicValue">65%</span></label><input id="skinMusic" type="range" min="0" max="100" step="5" value="65"><button id="skinMute" type="button">Tắt âm thanh (M)</button></div></div>
 <div class="ov" id="info"><div class="box" style="width:min(640px,92vw);max-height:88vh;overflow:auto;text-align:left"><h1 style="font-size:28px;text-align:center">Thành quả</h1><div id="achs"></div><div style="text-align:center"><button id="infoMenu">Lưu &amp; về menu</button><button id="infoClose">Đóng (Esc)</button></div></div></div>
 <script>
 const firebaseConfig = {
@@ -78,7 +93,7 @@ const MW=[[250,240],[710,240],[480,112],[690,145]],SHR=[[180,300],[480,200],[790
 const HID=[[[880,300],[90,520],[600,520]],[[860,500],[120,120],[480,420]],[[900,80],[100,560],[800,520]],[[100,300],[880,300],[480,540]]];
 const OB=[[['e',800,150,118,68],['r',50,45,225,170],['e',620,150,18,14]],[['e',480,230,230,100]],[['e',120,120,26,26],['e',340,100,26,26],['e',640,110,26,26],['e',860,130,26,26],['e',210,260,26,26],['e',740,260,26,26],['e',880,480,26,26],['e',220,520,26,26],['e',480,540,26,26],['e',450,270,24,10,1],['e',130,380,26,10,1],['e',760,400,26,10,1]],[['r',0,0,960,190],['r',455,205,505,232]]];
 let S=fresh(),state='menu',T=0,dlg=null,toast={t:0,s:''},parts=[],muted=false,dash=0,dcd=0,sense=0,scd=0,JX=0,JY=0,idle=0,lights=[],AC,master,lastSave=0,achLast=0,msgs=[],seenDev=0,frameDt=0,QUOTES=['Gió đêm nay mang mùi hoa. Ở lại thêm chút nữa đi.','Mọi thứ đều tạm thời. Vì thế mới đáng chăm.','Ta đã thấy nhiều mặt trăng đi qua. Mặt trăng của con thì dịu dàng.'];
-function fresh(){const pls=[0,1,2,3].map(()=>Array(8).fill(null));return{t:19,day:1,ml:5,dew:0,dust:0,mw:0,star:0,dream:0,seeds:{bell:2,lily:1,quynh:1,star:0,dream:0,carrot:2},sel:'bell',beds:4,can:0,lant:0,pls,plots:pls[0],area:0,un:[1,0,0,0],q:0,qn:0,lore:0,qd:0,qf:0,rab:0,mws:[1,1,1,1],found:[],sh:[0,0,0],end:0,skin:{fur:'#f4f6ff',tip:'#c4cffc',tails:1,eye:'#1a2350'},hutch:0,pets:{grey:0,pink:0},pm:{grey:-1,pink:-1},car:0,meals:0,ach:{},fox:{x:300,y:260,face:1}}}
+function fresh(){const pls=[0,1,2,3].map(()=>Array(8).fill(null));return{nickname:"",t:19,day:1,ml:5,dew:0,dust:0,mw:0,star:0,dream:0,seeds:{bell:2,lily:1,quynh:1,star:0,dream:0,carrot:2},sel:'bell',beds:4,can:0,lant:0,pls,plots:pls[0],area:0,un:[1,0,0,0],q:0,qn:0,lore:0,qd:0,qf:0,rab:0,mws:[1,1,1,1],found:[],sh:[0,0,0],end:0,skin:{fur:'#f4f6ff',tip:'#c4cffc',tails:1,eye:'#1a2350'},hutch:0,pets:{grey:0,pink:0},pm:{grey:-1,pink:-1},car:0,meals:0,ach:{},fox:{x:300,y:260,face:1}}}
 const rabOn=()=>night()&&S.rab!=S.day&&(illum()>=.5||S.pls[0].some(p=>p&&p.type=='dream'&&p.p>=1));
 const ff=[...Array(16)].map(()=>({x:Math.random()*W,y:80+Math.random()*480,a:Math.random()*9,s:.3+Math.random()*.6}));
 const tufts=[...Array(120)].map(()=>({x:Math.random()*W,y:Math.random()*H,s:3+Math.random()*5}));
@@ -93,13 +108,75 @@ function lore(){say(LORE[Math.min(S.lore,LORE.length-1)]);S.lore=Math.min(LORE.l
 function ending(){if(S.lore<5||S.qn<3)return say('Bàn thờ trăng lặng im. (Cần 5 mảnh ký ức và 3 Hoa Quỳnh đã thu hoạch.)');
  dlg={who:'Người giữ vườn',i:0,l:['Em đã đến đây. Mình là Người giữ vườn, hay đúng hơn là những gì mình để lại.','Mình không biến mất. Mình chỉ thôi nắm chặt, như Quỳnh thôi nắm chặt đêm.','Cảm ơn em đã chăm vườn. Giờ hãy ở lại, ngắm hoa nở thêm một chút nữa.','— Hết phần một · Khu vườn vẫn mở cho em chăm sóc mãi —'],cb:()=>{S.end=1;arp();save()}}}
 function say(s,t=3.5){toast={t,s}}
-// ---------- audio ----------
+// ---------- original soundtrack: Moonlight Reverie ----------
+// 16 bars, 4/4, 64 BPM (~60 seconds). No external audio files.
 const PENT=[523.25,587.33,659.25,783.99,880,1046.5];
-function audioStart(){if(AC){if(AC.state=='suspended')AC.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){console.warn("audio",e);return}master=AC.createGain();master.gain.value=muted?0:.6;master.connect(AC.destination);
-[110,164.8,220,277.2].forEach((f,i)=>{const o=AC.createOscillator(),n=AC.createGain(),l=AC.createOscillator(),lg2=AC.createGain();o.frequency.value=f;n.gain.value=.035;l.frequency.value=.06+i*.03;lg2.gain.value=.02;l.connect(lg2);lg2.connect(n.gain);o.connect(n);n.connect(master);o.start();l.start()});
-setInterval(()=>{if(state=='play'&&!document.hidden&&!muted&&Math.random()<.7)pluck(PENT[Math.random()*6|0]/2*[1,1.125,.89,1.33][S.area],.05)},3200)}
-function pluck(f,v=.12){if(!AC||muted||document.hidden)return;const o=AC.createOscillator(),n=AC.createGain();o.type='triangle';o.frequency.value=f;n.gain.setValueAtTime(v,AC.currentTime);n.gain.exponentialRampToValueAtTime(.0005,AC.currentTime+1.6);o.connect(n);n.connect(master);o.start();o.stop(AC.currentTime+1.7)}
-const arp=()=>PENT.forEach((f,i)=>setTimeout(()=>pluck(f),i*90));
+const AUDIO_KEY='moonkeeper_audio_v1';
+let musicVol=.65,musicBus,fxBus,musicWet,audioTimer=null,nextBar=0,barIndex=0,audioActive=false,noteQueue=[];
+try{const a=JSON.parse(localStorage.getItem(AUDIO_KEY));if(a){if(Number.isFinite(a.musicVol))musicVol=Math.max(0,Math.min(1,a.musicVol));muted=a.muted===true}}catch(e){}
+const BEAT=60/64, BAR=4*BEAT;
+// Bass, open-voiced chords, and an original melodic line. Note numbers are MIDI pitches.
+const SCORE=[
+ [38,[54,57,61,64],[[0,69,1.35],[1.5,66,.8],[2.5,64,.7],[3.25,66,.6]]], // Dmaj9
+ [37,[52,57,59,64],[[0,64,1.5],[2,61,.9],[3.25,59,.55]]], // Aadd9/C#
+ [35,[54,57,62,66],[[0,66,1.4],[1.75,69,.65],[2.5,71,1.15]]], // Bm7
+ [42,[52,57,61,66],[[0,69,1.25],[1.5,66,1.1],[3,64,.7]]], // F#m7
+ [43,[54,57,59,62],[[0,67,1.4],[1.75,69,.65],[2.5,71,1.1]]], // Gmaj9
+ [42,[54,57,62,64],[[0,69,1.5],[2,66,.85],[3.25,64,.55]]], // Dadd9/F#
+ [40,[55,59,62,66],[[0,66,.8],[1,67,.8],[2,64,1.65]]], // Em9
+ [45,[55,59,62,64],[[0,62,1.4],[2,59,.9],[3,61,.8]]], // A7sus4
+ [38,[54,57,61,64],[[0,74,1.45],[1.75,73,.65],[2.5,69,1.15]]], // Dmaj9
+ [37,[52,57,59,64],[[0,71,1.25],[1.5,69,.9],[2.75,64,1.0]]], // Aadd9/C#
+ [35,[54,57,62,66],[[0,66,.9],[1,69,.85],[2,71,1.5]]], // Bm7
+ [42,[52,57,61,66],[[0,73,1.25],[1.5,71,.9],[2.75,69,1.0]]], // F#m7
+ [43,[54,57,59,62],[[0,67,1.0],[1.25,71,.8],[2.5,74,1.15]]], // Gmaj9
+ [40,[55,59,62,66],[[0,71,1.25],[1.5,69,1.0],[3,67,.65]]], // Em9
+ [45,[55,57,61,64],[[0,66,1.25],[1.5,64,.8],[2.5,61,1.1]]], // A7
+ [38,[54,57,61,64],[[0,62,2.8],[3.25,66,.6]]] // Dmaj9
+];
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function saveAudioPrefs(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({muted,musicVol}))}catch(e){}}
+function syncAudioUI(){for(const side of ['menu','skin']){document.getElementById(side+'Music').value=String(Math.round(musicVol*100));document.getElementById(side+'MusicValue').textContent=Math.round(musicVol*100)+'%';document.getElementById(side+'Mute').textContent=muted?'Bật âm thanh (M)':'Tắt âm thanh (M)'}}
+function audioMix(){if(!AC||!master)return;const t=AC.currentTime;const active=state==='play'&&!document.hidden&&!muted;master.gain.setTargetAtTime(active ? .68 : 0,t,.10);musicBus.gain.setTargetAtTime(musicVol*.70,t,.12);musicWet.gain.setTargetAtTime(.30,t,.12);if(!active){audioActive=false;noteQueue=[]}}
+function toggleMute(){muted=!muted;saveAudioPrefs();syncAudioUI();if(!muted&&state==='play')audioStart();audioMix()}
+function audioStart(){
+ if(AC){if(AC.state==='suspended')AC.resume().catch(()=>{});return}
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){console.warn('audio',e);return}
+ try{
+  master=AC.createGain();master.gain.value=0;
+  const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.015;comp.release.value=.28;master.connect(comp);comp.connect(AC.destination);
+  musicBus=AC.createGain();musicBus.gain.value=musicVol*.70;musicBus.connect(master);
+  fxBus=AC.createGain();fxBus.gain.value=.48;fxBus.connect(master);
+  const room=AC.createConvolver(),seconds=2.7,buf=AC.createBuffer(2,Math.round(AC.sampleRate*seconds),AC.sampleRate);
+  for(let ch=0;ch<2;ch++){const data=buf.getChannelData(ch);let low=0;for(let i=0;i<data.length;i++){low=.55*low+.45*(Math.random()*2-1);data[i]=low*Math.pow(1-i/data.length,3.2)}}
+  room.buffer=buf;musicWet=AC.createGain();musicWet.gain.value=.30;room.connect(musicWet);musicWet.connect(master);musicBus.connect(room);
+  if(AC.state==='suspended')AC.resume().catch(()=>{});audioMix();audioTimer=setInterval(scheduleMusic,70);
+ }catch(e){console.warn('audio setup',e);if(audioTimer)clearInterval(audioTimer);try{AC.close().catch(()=>{})}catch(_){}AC=master=musicBus=fxBus=musicWet=null;audioTimer=null}
+}
+// All voices end automatically; no perpetual drone oscillators.
+function tone(freq,time,length,volume,kind='piano',pan=0){
+ if(!AC||!musicBus)return;const isPad=kind==='pad',isHarp=kind==='harp',isFx=kind==='fx';
+ const bus=isFx?fxBus:musicBus,amp=AC.createGain(),filter=AC.createBiquadFilter();filter.type='lowpass';filter.frequency.value=isPad?1050:isHarp?3600:2400;filter.Q.value=.25;
+ amp.connect(filter);let out=filter;if(typeof AC.createStereoPanner==='function'){const stereo=AC.createStereoPanner();stereo.pan.value=pan;filter.connect(stereo);out=stereo}out.connect(bus);
+ const attack=isPad ? .85 : isHarp ? .014 : .035,tail=isPad?1.1:isHarp ? .65 : 1.2,hold=Math.max(attack+.05,length),stop=time+hold+tail;
+ const sustain=isPad ? .76 : isHarp ? .12 : .24;
+ amp.gain.setValueAtTime(.0001,time);amp.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),time+attack);amp.gain.exponentialRampToValueAtTime(Math.max(.00011,volume*sustain),time+hold);amp.gain.exponentialRampToValueAtTime(.0001,stop);
+ const partials=isPad?[[1,.69,'sine',-4],[1,.24,'sine',5],[2,.07,'sine',0]]:isHarp?[[1,.78,'sine',0],[2,.17,'sine',0],[3,.05,'sine',0]]:[[1,.73,'sine',0],[2,.19,'sine',0],[3,.06,'sine',0],[4,.02,'sine',0]];
+ let remaining=partials.length;for(const [mult,level,type,detune] of partials){const osc=AC.createOscillator(),gain=AC.createGain();osc.type=type;osc.frequency.value=freq*mult;osc.detune.value=detune;gain.gain.value=level;osc.connect(gain);gain.connect(amp);osc.onended=()=>{osc.disconnect();gain.disconnect();if(--remaining===0){amp.disconnect();filter.disconnect();if(out!==filter)out.disconnect()}};osc.start(time);osc.stop(stop+.03)}
+}
+function queueTone(...args){noteQueue.push(args)}
+function playBar(i,t){const [bass,chord,melody]=SCORE[i];queueTone(hz(bass+12),t,BAR*.88,.070,'piano',-.22);queueTone(hz(bass+24),t+BEAT*2,BEAT*1.5,.035,'harp',-.15);
+ chord.slice(0,3).forEach((n,j)=>queueTone(hz(n),t+j*.055,BAR*.93,.020,'pad',[-.45,0,.45][j]));
+ const order=[0,2,1,3,2,1];const positions=[.25,.75,1.25,2,2.75,3.5];order.forEach((n,j)=>queueTone(hz(chord[n]+(j===3?12:0)),t+positions[j]*BEAT,BEAT*.7,.041+(j===0 ? .008 : 0),'harp',j%2 ? .32 : -.35));
+ melody.forEach(([beat,n,len],j)=>queueTone(hz(n),t+beat*BEAT,len*BEAT,.098-(j%3)*.009,'piano',.10));
+}
+function scheduleMusic(){if(!AC||AC.state!=='running'||state!=='play'||document.hidden||muted||musicVol===0){audioActive=false;noteQueue=[];return}const now=AC.currentTime;if(!audioActive||nextBar<now-.2){nextBar=now+.12;audioActive=true;noteQueue=[]}
+ if(nextBar<now+.22){playBar(barIndex,nextBar);barIndex=(barIndex+1)%SCORE.length;nextBar+=BAR}
+ noteQueue=noteQueue.filter(args=>{if(args[1]>now+.22)return true;if(args[1]>=now-.12){args[1]=Math.max(args[1],now+.005);tone(...args)}return false})}
+function pluck(f,v=.12){if(!AC||!fxBus||muted||document.hidden||state!=='play')return;tone(f,AC.currentTime+.005,.22,v*.64,'fx',0)}
+const arp=()=>PENT.slice(0,5).forEach((f,i)=>setTimeout(()=>pluck(f,.075),i*115));
+for(const side of ['menu','skin']){document.getElementById(side+'Music').oninput=e=>{musicVol=Math.max(0,Math.min(1,Number(e.target.value)/100));saveAudioPrefs();syncAudioUI();audioMix()};document.getElementById(side+'Mute').onclick=toggleMute}
+syncAudioUI();
 // ---------- save / account isolation ----------
 const STORE='moonkeeper_v2:'+firebaseConfig.projectId+':';
 const saveKey=uid=>STORE+(uid?'uid:'+uid:'guest');
@@ -109,9 +186,10 @@ const clone=v=>JSON.parse(JSON.stringify(v));
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,fallback,min=0,max=1e12)=>typeof v==='number'&&Number.isFinite(v)?clamp(v,min,max):fallback;
+function normalizeNickname(value){if(typeof value!=='string')return '';const name=value.normalize('NFC').trim().replace(/\s+/gu,' ');if(/[\p{C}\p{Zl}\p{Zp}]/u.test(name))return '';const length=[...name].length;return length>=2&&length<=20?name:''}
 function normalizeSave(d){
  if(!isObj(d))return null;
- const s=fresh();
+ const s=fresh();s.nickname=normalizeNickname(d.nickname);
  for(const k of ['ml','dew','dust','mw','star','dream','car','meals','qn','rab','qDay'])s[k]=num(d[k],s[k]||0);
  s.day=Math.floor(num(d.day,1,1));s.t=num(d.t,19,0,23.99999);
  for(const [k,max] of Object.entries({can:2,lant:3,q:2,qd:2,qf:2,hutch:1,end:1,lore:5}))s[k]=Math.floor(num(d[k],s[k],0,max));
@@ -182,7 +260,7 @@ function clearInput(){Object.keys(K).forEach(k=>K[k]=0);JX=JY=0}
 addEventListener('blur',clearInput);
 function isOverlayOpen(){return document.getElementById('shop').style.display=='flex'||infoOpen()||chatOpen()||skinOpen()}
 function onKey(k){
- if(k=='m'){muted=!muted;if(master)master.gain.value=muted?0:.6;return}
+ if(k=='m'){toggleMute();return}
  if(state!='play')return;
  if(k=='escape'){closeShop();closeInfo();closeChat();closeSkin();clearInput();return}
  if(isOverlayOpen()){
@@ -392,8 +470,9 @@ function drawWorld(){
  lights.forEach(l=>{if(l.a<.2)return;const q=g.createRadialGradient(l.x,l.y,0,l.x,l.y,l.r*.6);q.addColorStop(0,'rgba('+l.c+','+l.a*.22+')');q.addColorStop(1,'rgba('+l.c+',0)');g.fillStyle=q;g.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2)});
  g.globalCompositeOperation='source-over';lights=[]}
 function panel(x,y,w,h){g.fillStyle='rgba(12,18,56,.6)';g.strokeStyle='rgba(201,211,255,.35)';g.lineWidth=1;g.beginPath();g.roundRect(x,y,w,h,10);g.fill();g.stroke()}
+function drawNickname(){if(!S.nickname)return;const f=S.fox;g.save();g.font='16px "Cormorant Garamond", Georgia, serif';g.textAlign='center';g.textBaseline='middle';const width=Math.min(226,g.measureText(S.nickname).width+18),x=clamp(f.x,width/2+5,W-width/2-5),y=Math.max(26,f.y-40);g.fillStyle='rgba(10,15,44,.78)';g.beginPath();g.roundRect(x-width/2,y-10,width,21,7);g.fill();g.fillStyle='#f3f0e4';g.fillText(S.nickname,x,y,width-12);g.restore()}
 function hud(){
- g.font='18px "Cormorant Garamond",Georgia,serif';g.textBaseline='middle';g.fillStyle='rgba(201,211,255,.55)';if(S.area<3)g.fillText('▸ '+AN[S.area+1]+(S.un[S.area+1]?'':' (khóa)'),W-200,470);if(S.area>0)g.fillText('◂ '+AN[S.area-1],14,470);
+ drawNickname();g.font='18px "Cormorant Garamond",Georgia,serif';g.textBaseline='middle';g.fillStyle='rgba(201,211,255,.55)';if(S.area<3)g.fillText('▸ '+AN[S.area+1]+(S.un[S.area+1]?'':' (khóa)'),W-200,470);if(S.area>0)g.fillText('◂ '+AN[S.area-1],14,470);
  panel(12,12,250,122);moonDraw(g,42,42,18,phase());
  g.fillStyle='#f3f0e4';const hh=Math.floor(S.t),mm=Math.floor((S.t%1)*60);
  g.fillText(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' · Ngày '+S.day,70,32);g.fillStyle='#a99bd6';g.fillText(PH[phase()],70,54);
@@ -411,11 +490,13 @@ function loop(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;frameDt=d
 // ---------- menu ----------
 const menu=document.getElementById('menu'),bCont=document.getElementById('bCont');
 function resetTransient(){dlg=null;parts=[];lights=[];dash=dcd=sense=scd=idle=0;toast={t:0,s:''};clearInput();closeShop();closeInfo();closeChat();closeSkin()}
-function beginPlay(newGame){if(!session?.ready||session.conflict||session.loading)return;const existing=load();if(newGame&&existing&&!confirm('Chơi mới sẽ ghi đè bản lưu của tài khoản/chế độ hiện tại. Tiếp tục?'))return;if(!newGame&&!existing){renderMenu();return}resetTransient();audioStart();S=newGame?fresh():existing;pickQuote();lastSave=T;achLast=T;state='play';menu.style.display='none';save();say(newGame?'Chào Moonkeeper. Hãy trồng vài hạt giống…':'Chào mừng trở lại, Ngày '+S.day);if(newGame)flushCloud()}
-function returnToMenu(){if(state!=='play')return;save();state='menu';resetTransient();menu.style.display='flex';renderMenu();if(session?.conflict)refreshCloud();else flushCloud()}
-setTimeout(()=>{if(!authDone){window.onAuth(null);if(session)session.error='Firebase chưa phản hồi; đang ở chế độ khách.';renderMenu()}},5000);
+function beginPlay(newGame){if(!signedIn()||!session?.ready||session.conflict||session.loading)return;const existing=load();if(!newGame&&!existing){renderMenu();return}const oldName=normalizeNickname(existing?.nickname),name=oldName||normalizeNickname(document.getElementById('playerName').value);if(!name){document.getElementById('nameError').textContent='Hãy nhập tên hợp lệ từ 2 đến 20 ký tự.';document.getElementById('playerName').focus();return}if(newGame&&existing&&!confirm('Chơi mới sẽ ghi đè tiến trình đã lưu. Tên người giữ vườn được giữ lại. Tiếp tục?'))return;resetTransient();S=newGame?fresh():existing;S.nickname=name;pickQuote();lastSave=T;achLast=T;state='play';menu.style.display='none';audioStart();audioMix();save();say(newGame?'Chào '+S.nickname+'. Hãy trồng vài hạt giống…':'Chào mừng '+S.nickname+' trở lại, Ngày '+S.day);if(newGame||!oldName)flushCloud()}
+function returnToMenu(){if(state!=='play')return;save();state='menu';audioMix();resetTransient();menu.style.display='flex';renderMenu();if(session?.conflict)refreshCloud();else flushCloud()}
+setTimeout(()=>{if(!authDone){window.onAuth(null);if(session)session.error='Firebase chưa phản hồi. Hãy kiểm tra kết nối mạng và tải lại trang.';renderMenu()}},5000);
 document.getElementById('bNew').onclick=()=>beginPlay(true);
 bCont.onclick=()=>beginPlay(false);
+document.getElementById('playerName').oninput=()=>{document.getElementById('nameError').textContent=''};
+document.getElementById('playerName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();beginPlay(!load())}};
 cv.addEventListener('pointerdown',e=>{if(state!='play'||isOverlayOpen())return;audioStart();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(dlg){act();return}if(y<54&&x>W-540){S.sel=SK[Math.max(0,Math.min(5,Math.floor((x-(W-536))/86)))];save()}});
 
 if(matchMedia('(pointer:coarse)').matches){const d=document.createElement('div');d.id='touchControls';d.style.cssText='position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none;z-index:5';
@@ -432,24 +513,28 @@ function feed(id){const nm=id=='grey'?'Thỏ xám':'Thỏ nơ hồng';if(S.pm[id
 function pickQuote(){if(S.qDay!=S.day){S.qDay=S.day;S.owlQ=QUOTES[Math.random()*QUOTES.length|0]}}
 // ---------- auth UI / cloud sessions ----------
 const uname=document.getElementById('uname'),bLogin=document.getElementById('bLogin'),bOut=document.getElementById('bOut'),bNewEl=document.getElementById('bNew');
-const statusEl=document.getElementById('syncStatus'),choiceEl=document.getElementById('syncChoice'),retryEl=document.getElementById('bRetry'),legacyEl=document.getElementById('bLegacy');
+const statusEl=document.getElementById('syncStatus'),choiceEl=document.getElementById('syncChoice'),retryEl=document.getElementById('bRetry');
+function signedIn(){return !!(authUser?.uid&&session?.uid===authUser.uid&&window.FB?.ok&&window.FB.uid===authUser.uid)}
 function renderMenu(){
- const cur=session,fb=window.FB,ready=!!cur?.ready&&!cur.loading&&!cur.conflict;
- uname.textContent=authUser?'Xin chào, '+(authUser.displayName||authUser.email||'Moonkeeper'):authDone?'Chơi khách — lưu riêng trên thiết bị':'Đang kết nối Firebase…';
+ const cur=session,fb=window.FB,logged=signedIn(),ready=logged&&!!cur?.ready&&!cur.loading&&!cur.conflict;
+ const nickname=normalizeNickname(cur?.record?.state?.nickname);
+ uname.textContent=logged?(nickname?'Xin chào, '+nickname:ready?'Đã đăng nhập · Hãy chọn tên của em':'Đã đăng nhập · Đang kiểm tra bản lưu'):authDone?'Hãy đăng nhập bằng Google để chơi':'Đang kết nối Firebase…';
+ document.getElementById('nameSetup').hidden=!ready||!!nickname;
  bLogin.style.display=!authUser&&fb?.available?'inline-block':'none';bOut.style.display=authUser&&fb?.available?'inline-block':'none';
- bNewEl.disabled=!ready;bCont.disabled=!ready||!cur.record;
- let label='';if(cur){if(cur.loading)label='Đang tải bản lưu cloud…';else if(cur.conflict)label='Phát hiện xung đột bản lưu. Chưa ghi đè dữ liệu.';else if(cur.uid){label=cur.inflight?'Đang đồng bộ cloud…':cur.record?.pending?'Có bản lưu trên máy đang chờ đồng bộ.':cur.record?'Đã tải bản lưu tài khoản.':'Chưa có bản lưu tài khoản.'}else label='Đăng nhập để dùng cloud save và trò chuyện với Kai.';
+ bNewEl.hidden=bCont.hidden=!logged;bNewEl.disabled=!ready;bCont.disabled=!ready||!cur.record;
+ let label='';if(cur){if(cur.loading)label='Đang tải bản lưu cloud…';else if(cur.conflict)label='Phát hiện xung đột bản lưu. Chưa ghi đè dữ liệu.';else if(cur.uid){label=cur.inflight?'Đang đồng bộ cloud…':cur.record?.pending?'Có bản lưu trên máy đang chờ đồng bộ.':cur.record?'Đã tải bản lưu tài khoản.':'Chưa có bản lưu tài khoản.'}else label='Đăng nhập để chọn tên và bắt đầu chơi.';
  if(cur.error)label+=' '+cur.error;if(cur.localError)label+=' '+cur.localError}
  if(!fb?.available&&fb?.initError)label+=' Firebase: '+fb.initError;
  statusEl.textContent=label;
  choiceEl.hidden=!cur?.conflict||!!cur.conflict.needsRefresh||cur.loading;
  if(!choiceEl.hidden){const l=cur.record?.state,c=cur.conflict.state;document.getElementById('syncChoiceText').textContent='Bản máy: '+(l?'ngày '+l.day:'không có')+' · Bản cloud: '+(c?'ngày '+c.day:'không có')+'. Chọn bản muốn giữ. Không tự gộp tiến trình.'}
  retryEl.hidden=!(cur?.uid&&!cur.loading&&(cur.error||cur.conflict?.needsRefresh));
- let legacy=false;try{legacy=!!localStorage.getItem('moonkeeper_v1')}catch(e){}legacyEl.hidden=!(cur&&!cur.uid&&!cur.record&&legacy);
+
 }
 function activateSession(u){
- if(session&&state==='play'){save();state='menu';resetTransient();menu.style.display='flex'}
- authUser=u||null;const uid=u?.uid||null;session={seq:++sessionSeq,uid,ready:!uid,record:readLocal(uid),baseRevision:0,request:0,loading:false,conflict:null,error:'',localError:'',inflight:null};
+ if(session&&state==='play'){save();state='menu';audioMix();resetTransient();menu.style.display='flex'}
+ document.getElementById('playerName').value='';document.getElementById('nameError').textContent='';
+ authUser=u||null;const uid=u?.uid||null;session={seq:++sessionSeq,uid,ready:false,record:uid?readLocal(uid):null,baseRevision:0,request:0,loading:false,conflict:null,error:'',localError:'',inflight:null};
  msgs=[];chatError='';lastDevAt=0;chatIn.value='';try{seenDev=Number(localStorage.getItem(seenKey(uid)))||0}catch(e){seenDev=0}
  S=fresh();renderMenu();if(uid)refreshCloud();
 }
@@ -459,7 +544,6 @@ window.onChatError=(err,uid)=>{if(session?.uid!==uid)return;chatError='Không đ
 bLogin.onclick=async()=>{if(!window.FB?.available)return alert('Firebase chưa sẵn sàng.');bLogin.disabled=true;try{await FB.login()}catch(e){const help=e.code==='auth/unauthorized-domain'?'Thêm '+location.hostname+' vào Firebase Authentication → Settings → Authorized domains (chỉ hostname, không có đường dẫn).':e.code==='auth/popup-blocked'?'Cho phép cửa sổ bật lên rồi đăng nhập lại.':e.message;alert('Đăng nhập thất bại: '+help)}finally{bLogin.disabled=false}};
 bOut.onclick=async()=>{if(!window.FB?.available)return;bOut.disabled=true;try{if(session?.record?.pending){if(navigator.onLine)await waitLimit(flushCloud(),3000).catch(()=>{});if(session?.record?.pending&&!confirm('Bản lưu chưa đồng bộ. Vẫn đăng xuất? Dữ liệu trên máy được giữ riêng cho tài khoản này.'))return}await FB.logout()}catch(e){alert('Đăng xuất thất bại: '+e.message)}finally{bOut.disabled=false}};
 retryEl.onclick=()=>refreshCloud();document.getElementById('useLocal').onclick=()=>chooseSave(true);document.getElementById('useCloud').onclick=()=>chooseSave(false);
-legacyEl.onclick=()=>{if(!session||session.uid||session.record)return;try{const old=normalizeSave(JSON.parse(localStorage.getItem('moonkeeper_v1')));if(!old)return alert('Không đọc được bản lưu cũ.');if(!confirm('Chỉ nhập vào chế độ khách. Không liên kết bản lưu cũ với tài khoản Google. Tiếp tục?'))return;session.record={state:snapshot(old),baseRevision:0,pending:false,savedAt:Date.now(),id:recordId()};writeLocal(session);renderMenu()}catch(e){alert('Không thể nhập bản lưu cũ: '+e.message)}};
 
 const infoEl=document.getElementById('info'),infoOpen=()=>infoEl.style.display=='flex';
 function closeInfo(){infoEl.style.display='none'}
@@ -469,7 +553,7 @@ document.getElementById('infoClose').onclick=closeInfo;document.getElementById('
 // Frequent local snapshots; cloud writes are throttled and serialized.
 setInterval(()=>{if(session?.record?.pending)flushCloud()},60000);
 window.addEventListener('online',()=>{if(session?.uid){if(state==='play')flushCloud();else if(!session.ready||session.conflict||session.error)refreshCloud();else flushCloud()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(state=='play'){save();flushCloud()}}});
+document.addEventListener('visibilitychange',()=>{audioMix();if(document.hidden){clearInput();if(state=='play'){save();flushCloud()}}else if(state==='play'&&!muted&&AC?.state==='suspended'){AC.resume().catch(()=>{})}});
 window.addEventListener('pagehide',()=>{if(state=='play')save()});
 let lastDevAt=0;
 const unread=()=>lastDevAt>seenDev,nearTree=()=>S.area==0&&Math.hypot(S.fox.x-620,S.fox.y-175)<95;
@@ -491,7 +575,7 @@ function renderChat(){const th=document.getElementById('chatThread');th.innerHTM
  if(!msgs.length){const e=document.createElement('div');e.style.cssText='text-align:center;color:#a99bd6;margin-top:30px';e.textContent=session?.uid&&window.FB?.ok?(chatError||'Kai chưa nhắn gì. Hãy gửi lời đầu tiên nhé.'):'Cần đăng nhập để nhắn cho Kai.';th.appendChild(e)}
  msgs.forEach(m=>{const kai=m.from=='dev',d=document.createElement('div'),b=document.createElement('span'),t=document.createElement('small');d.style.cssText='margin:8px 0;text-align:'+(kai?'left':'right');
   b.className='bub';b.style.background=kai?'#1d1b24':'rgba(236,232,228,.16)';if(kai)b.style.borderLeft='3px solid #b3262e';b.textContent=m.text;
-  t.style.cssText='display:block;color:#8d95c8;font-size:13px;margin:2px 4px';t.textContent=(kai?'Kai · ':'')+new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});d.appendChild(b);d.appendChild(t);th.appendChild(d)});th.scrollTop=th.scrollHeight}
+  t.style.cssText='display:block;color:#8d95c8;font-size:13px;margin:2px 4px';t.textContent=(kai?'Kai · ':S.nickname?S.nickname+' · ':'')+new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});d.appendChild(b);d.appendChild(t);th.appendChild(d)});th.scrollTop=th.scrollHeight}
 let sendingChat=false;
 async function sendChat(){const v=chatIn.value.trim();if(!v||sendingChat)return;if(!session?.uid||!window.FB?.ok||FB.uid!==session.uid)return alert('Cần đăng nhập để nhắn cho Kai.');if(!navigator.onLine)return alert('Đang offline. Hãy kết nối mạng để gửi.');
  const current=session,b=document.getElementById('chatSend');sendingChat=true;b.disabled=true;b.textContent='Đang gửi…';
@@ -501,8 +585,12 @@ document.getElementById('chatSend').onclick=sendChat;document.getElementById('ch
 chatIn.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}else if(e.key=='Escape')closeChat()});
 const skinEl=document.getElementById('skin'),pc=document.getElementById('skinPrev').getContext('2d'),skinOpen=()=>skinEl.style.display=='block';
 function syncSkin(){const k=S.skin;['fur','tip','eye'].forEach(n=>document.getElementById('sk_'+n).value=k[n]);document.getElementById('sk_n').textContent=k.tails}
-function openSkin(){if(state!='play')return;clearInput();skinEl.style.display='block';syncSkin()}
-function closeSkin(){skinEl.style.display='none'}
+function openSkin(){if(state!='play')return;clearInput();skinEl.style.display='block';document.getElementById('skinName').value=S.nickname;document.getElementById('skinNameError').textContent='';syncSkin();syncAudioUI()}
+function renamePlayer(){if(state!=='play'||!skinOpen())return;const input=document.getElementById('skinName'),error=document.getElementById('skinNameError'),name=normalizeNickname(input.value);error.dataset.ok='0';if(!name){error.textContent='Tên phải có từ 2 đến 20 ký tự.';input.focus();return}if(name===S.nickname){error.dataset.ok='1';error.textContent='Tên không thay đổi.';return}S.nickname=name;input.value=name;save();flushCloud();error.dataset.ok='1';error.textContent='Đã đổi tên. '+(session?.uid?'Đang đồng bộ nếu có mạng.':'Đã lưu trên máy.');say('Tên mới: '+name)}
+document.getElementById('saveName').onclick=renamePlayer;
+document.getElementById('skinName').oninput=()=>{document.getElementById('skinNameError').textContent=''};
+document.getElementById('skinName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();renamePlayer()}else if(e.key==='Escape'){e.preventDefault();closeSkin()}};
+function closeSkin(){skinEl.style.display='none';document.getElementById('skinName').blur()}
 function prevSkin(){pc.clearRect(0,0,240,140);pc.save();pc.scale(1.5,1.5);drawFox(88,55,pc,{face:1,mv:0});pc.restore()}
 ['fur','tip','eye'].forEach(n=>document.getElementById('sk_'+n).oninput=e=>{S.skin[n]=e.target.value;save()});
 document.getElementById('sk_m').onclick=()=>{S.skin.tails=Math.max(1,S.skin.tails-1);syncSkin();save()};
@@ -513,7 +601,7 @@ requestAnimationFrame(loop);
 </script>
 <script type="module">
 // Public Firebase web configuration is declared before the game script.
-// Dynamic imports allow local guest play if the CDN is blocked or offline.
+// Authentication is required before nickname setup or starting the game.
 const FB=window.FB={ok:false,available:false,configured:!!firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('YOUR_'),uid:null,initError:''};
 try{
  if(!FB.configured)throw new Error('Chưa cấu hình Firebase.');
