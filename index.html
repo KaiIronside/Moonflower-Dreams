@@ -66,7 +66,7 @@ body[data-touch="1"] #touchControls{display:flex!important}
 <div id="skin"><b style="font-size:22px">Ngoại hình cáo</b><canvas id="skinPrev" width="240" height="140" style="display:block;margin:8px auto;background:#161d4a;border-radius:8px"></canvas>
 <label class="nameRow" for="skinName">Tên người giữ vườn</label><div class="nameSave"><input class="nameInput" id="skinName" type="text" maxlength="80" autocomplete="off" aria-describedby="skinNameError"><button id="saveName" type="button">Lưu</button></div><div id="skinNameError" class="nameError" role="status" aria-live="polite"></div>
 <label>Màu lông <input type="color" id="sk_fur"></label><label>Chóp đuôi <input type="color" id="sk_tip"></label><label>Màu mắt <input type="color" id="sk_eye"></label>
-<label>Số đuôi <span><button id="sk_m">−</button> <b id="sk_n">1</b> <button id="sk_p">+</button></span></label>
+<label>Số đuôi <span><button id="sk_m">−</button> <b id="sk_n">1/12</b> <button id="sk_p">+</button></span></label>
 <div style="text-align:center"><button id="sk_r">Đặt lại màu</button><button id="sk_x">Xong (K)</button></div><div class="soundSettings"><label for="skinMusic">Nhạc nền <span id="skinMusicValue">65%</span></label><input id="skinMusic" type="range" min="0" max="100" step="5" value="65"><button id="skinMute" type="button">Tắt âm thanh (M)</button></div></div>
 <div class="ov" id="info"><div class="box" style="width:min(640px,92vw);max-height:88vh;overflow:auto;text-align:left"><h1 style="font-size:28px;text-align:center">Thành quả</h1><div id="achs"></div><div style="text-align:center"><button id="infoMenu">Lưu &amp; về menu</button><button id="infoClose">Đóng (Esc)</button></div></div></div>
 <script>
@@ -84,6 +84,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),W=960,H=600;
 const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lg=lc.getContext('2d');
 const FL={bell:{n:'Chuông Bạc',grow:40,col:'#bcd4ff'},lily:{n:'Lily Trăng',grow:55,col:'#c9b6f2'},quynh:{n:'Hoa Quỳnh',grow:80,col:'#fffaf0'},star:{n:'Sao Hạ',grow:70,col:'#ffe08a'},dream:{n:'Lan Mộng',grow:65,col:'#e8a8ff'},carrot:{n:'Cà rốt',grow:30,col:'#ff9a4a'}};
 const SK=['bell','lily','quynh','star','dream','carrot'],SHORT={bell:'Chuông',lily:'Lily',quynh:'Quỳnh',star:'Sao',dream:'Lan',carrot:'Rốt'},AN=['Khu Vườn Bị Lãng Quên','Hồ Bạc','Rừng Thì Thầm','Sân Thiên Thể'];
+const MAX_TAILS=12;
 const PH=['Trăng non','Trăng lưỡi liềm đầu','Bán nguyệt đầu','Trăng khuyết đầu','Trăng tròn','Trăng khuyết cuối','Bán nguyệt cuối','Trăng lưỡi liềm cuối'];
 const LORE=['“Mình trồng bông Quỳnh đầu tiên vì sợ căn nhà quá yên tĩnh.”','“Có những đêm hoa nở mà chẳng ai thấy. Vẫn đẹp, phải không?”','“Mình đếm trăng để biết mình đã ở đây bao lâu. Rồi thôi không đếm nữa.”','“Giữ mãi một đóa hoa thì nó héo. Thả ra, nó thành ánh sáng.”','“Nếu em đọc được những dòng này, vườn đã có người chăm. Mình có thể đi rồi.”'];
 const PLOT=[...Array(8)].map((_,i)=>({x:330+(i%4)*90,y:340+Math.floor(i/4)*90}));
@@ -202,7 +203,7 @@ function normalizeSave(d){
  s.mws=s.mws.map((v,i)=>d.mws?.[i]===0?0:1);s.sh=s.sh.map((v,i)=>d.sh?.[i]?1:0);
  s.found=Array.isArray(d.found)?[...new Set(d.found.filter(i=>Number.isInteger(i)&&i>=0&&i<12))]:[];
  for(const k of ['fur','tip','eye'])if(typeof d.skin?.[k]==='string'&&/^#[0-9a-f]{6}$/i.test(d.skin[k]))s.skin[k]=d.skin[k];
- s.skin.tails=Math.floor(num(d.skin?.tails,1,1,9));
+ s.skin.tails=Math.floor(num(d.skin?.tails,1,1,MAX_TAILS));
  for(const k of ['grey','pink']){s.pets[k]=d.pets?.[k]?1:0;s.pm[k]=Math.floor(num(d.pm?.[k],-1,-1));}
  s.fox={x:num(d.fox?.x,300,18,W-18),y:num(d.fox?.y,260,51,H-21),face:d.fox?.face===-1?-1:1};
  if(blocked(s.fox.x,s.fox.y,s.area)){s.fox.x=40;s.fox.y=500}
@@ -250,7 +251,15 @@ async function flushCloud(){
   finally{cur.inflight=null;if(session===cur){renderMenu();if(cur.conflict?.needsRefresh&&state==='menu')refreshCloud()}}
  })();renderMenu();return cur.inflight;
 }
-function drawSyncHud(){if(!session)return;const cur=session;let label=cur.uid?(cur.conflict?'Cloud: xung đột · về menu':cur.error?'Cloud: lỗi · lưu trên máy':!navigator.onLine?'Cloud: offline':cur.inflight?'Cloud: đang lưu':cur.record?.pending?'Cloud: chờ đồng bộ':'Cloud: đã đồng bộ'):'Khách · lưu trên máy';if(cur.localError)label='Lỗi bộ nhớ máy';g.font='15px Georgia,serif';g.textAlign='right';g.fillStyle='#c9d3ff';g.fillText(label,W-14,H-15,270);g.textAlign='left'}
+function moonHudLabel(){
+ const cur=session;
+ if(cur?.localError)return 'Không lưu được trên máy · Đừng đóng game';
+ if(cur?.conflict)return 'Có bản lưu khác · Về menu để chọn';
+ if(!navigator.onLine)return 'Mất kết nối · Đang lưu trên máy';
+ if(cur?.error)return 'Lỗi đồng bộ · Bản lưu trên máy vẫn được giữ';
+ return '☾ Cung trăng · '+PH[phase()]+' · '+Math.round(illum()*100)+'% ánh nguyệt';
+}
+function drawSyncHud(){if(!session)return;g.save();g.font='16px "Cormorant Garamond",Georgia,serif';g.textAlign='right';g.textBaseline='middle';g.fillStyle=session.localError||session.conflict||session.error||!navigator.onLine?'#ffd6a1':'#c9d3ff';g.fillText(moonHudLabel(),W-14,H-15,385);g.restore()}
 
 // ---------- input ----------
 const K={};
@@ -399,7 +408,7 @@ function drawFlower(p,x,y){const col=FL[p.type].col,sw=Math.sin(T*1.5+x)*2;
  else if(p.type=='dream'){g.fillStyle=col;for(let k=0;k<7;k++){g.save();g.rotate(k*.9);g.beginPath();g.ellipse(0,-9,4,9,0,0,7);g.fill();g.restore()}g.fillStyle='#fff';g.beginPath();g.arc(0,0,3,0,7);g.fill();glow(x+sw,y-h,60,.45,'232,168,255');if(canEmit(.05))parts.push({x:x+sw,y:y-h,vx:(Math.random()-.5)*40,vy:-30,l:1.5,c:'#e8a8ff'})}
  else{g.fillStyle=col;for(let k=0;k<6;k++){g.save();g.rotate(k*1.047);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(7,-9,0,-18);g.quadraticCurveTo(-7,-9,0,0);g.fill();g.restore()}g.fillStyle='#ffe9a8';g.beginPath();g.arc(0,0,2.5,0,7);g.fill();glow(x+sw,y-h,45,.3,'201,182,242')}
  g.restore()}
-function drawFox(x,y,c=g,fo){const f=fo||S.fox,sk=S.skin,fur=sk.fur,leg=mix(fur,.1),sl=idle>15&&c===g,nt=sk.tails,st=nt>1?Math.min(.34,2.2/(nt-1)):0;c.save();c.translate(x,y);c.scale(f.face||1,1);
+function drawFox(x,y,c=g,fo){const f=fo||S.fox,sk=S.skin,fur=sk.fur,leg=mix(fur,.1),sl=idle>15&&c===g,nt=sk.tails,st=nt>1?Math.min(.34,(nt>9?2.65:2.2)/(nt-1)):0;c.save();c.translate(x,y);c.scale(f.face||1,1);
  c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(0,14,17,5,0,0,7);c.fill();
  for(let i=0;i<nt;i++){const o=(i-(nt-1)/2)*st;c.save();c.translate(-12,4);c.rotate(-.5+o+Math.sin(T*3+i*.6)*.15+(f.mv?Math.sin(T*14+i)*.2:0));c.fillStyle=fur;c.beginPath();c.ellipse(-9,0,15,7,0,0,7);c.fill();c.fillStyle=sk.tip;c.beginPath();c.ellipse(-20,0,5,5,0,0,7);c.fill();c.restore()}
  c.fillStyle=fur;c.beginPath();c.ellipse(0,4,14,10,0,0,7);c.fill();
@@ -590,7 +599,7 @@ async function sendChat(){const v=chatIn.value.trim();if(!v||sendingChat)return;
 document.getElementById('chatSend').onclick=sendChat;document.getElementById('chatClose').onclick=closeChat;
 chatIn.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}else if(e.key=='Escape')closeChat()});
 const skinEl=document.getElementById('skin'),pc=document.getElementById('skinPrev').getContext('2d'),skinOpen=()=>skinEl.style.display=='block';
-function syncSkin(){const k=S.skin;['fur','tip','eye'].forEach(n=>document.getElementById('sk_'+n).value=k[n]);document.getElementById('sk_n').textContent=k.tails}
+function syncSkin(){const k=S.skin;['fur','tip','eye'].forEach(n=>document.getElementById('sk_'+n).value=k[n]);document.getElementById('sk_n').textContent=k.tails+'/'+MAX_TAILS;document.getElementById('sk_m').disabled=k.tails<=1;document.getElementById('sk_p').disabled=k.tails>=MAX_TAILS}
 function openSkin(){if(state!='play')return;clearInput();skinEl.style.display='block';document.getElementById('skinName').value=S.nickname;document.getElementById('skinNameError').textContent='';syncSkin();syncAudioUI()}
 function renamePlayer(){if(state!=='play'||!skinOpen())return;const input=document.getElementById('skinName'),error=document.getElementById('skinNameError'),name=normalizeNickname(input.value);error.dataset.ok='0';if(!name){error.textContent='Tên phải có từ 2 đến 20 ký tự.';input.focus();return}if(name===S.nickname){error.dataset.ok='1';error.textContent='Tên không thay đổi.';return}S.nickname=name;input.value=name;save();flushCloud();error.dataset.ok='1';error.textContent='Đã đổi tên. '+(session?.uid?'Đang đồng bộ nếu có mạng.':'Đã lưu trên máy.');say('Tên mới: '+name)}
 document.getElementById('saveName').onclick=renamePlayer;
@@ -600,7 +609,7 @@ function closeSkin(){skinEl.style.display='none';document.getElementById('skinNa
 function prevSkin(){pc.clearRect(0,0,240,140);pc.save();pc.scale(1.5,1.5);drawFox(88,55,pc,{face:1,mv:0});pc.restore()}
 ['fur','tip','eye'].forEach(n=>document.getElementById('sk_'+n).oninput=e=>{S.skin[n]=e.target.value;save()});
 document.getElementById('sk_m').onclick=()=>{S.skin.tails=Math.max(1,S.skin.tails-1);syncSkin();save()};
-document.getElementById('sk_p').onclick=()=>{S.skin.tails=Math.min(9,S.skin.tails+1);syncSkin();save()};
+document.getElementById('sk_p').onclick=()=>{S.skin.tails=Math.min(MAX_TAILS,S.skin.tails+1);syncSkin();save()};
 document.getElementById('sk_r').onclick=()=>{Object.assign(S.skin,fresh().skin);syncSkin();save()};
 document.getElementById('sk_x').onclick=closeSkin;
 requestAnimationFrame(loop);
