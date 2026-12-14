@@ -463,17 +463,17 @@ function drawPlushBunny(x,y,id,time,k=0,hop=0){
  for(const side of [-1,1]){const ex=side*6.9;if(blink){g.beginPath();g.moveTo(ex-2,-16.2);g.quadraticCurveTo(ex,-14.7,ex+2,-16.2);g.strokeStyle='#3b303b';g.lineWidth=1.15;g.lineCap='round';g.stroke()}else{oval(ex,-16.7,2.6,3.1,'#302a35');oval(ex-.75,-17.7,.87,.91,'#fffdf9');oval(ex+.8,-15.6,.37,.4,'#a49eab')}}
  g.beginPath();g.moveTo(-2.9,-12);g.quadraticCurveTo(0,-13,2.9,-12);g.quadraticCurveTo(2.4,-9.6,0,-9);g.quadraticCurveTo(-2.4,-9.6,-2.9,-12);g.closePath();g.fillStyle='#db98a3';g.fill();
  g.beginPath();g.moveTo(0,-9);g.lineTo(0,-7.5);g.quadraticCurveTo(-1.8,-5.8,-3.1,-7.2);g.moveTo(0,-7.5);g.quadraticCurveTo(1.8,-5.8,3.1,-7.2);g.strokeStyle='#866876';g.lineWidth=.7;g.lineCap='round';g.stroke();
- // The cream rabbit keeps its pink bow; satin loops, folds and split tails.
- if(id==='pink'){
+ // Both rabbits wear the same peach-pink satin bow; loops, folds and split tails.
+ {
   g.save();g.translate(16,-30);g.rotate(.16+Math.sin(time*2+k)*.035);g.scale(.83,.83);
-  const satin=g.createRadialGradient(-3,-5,.4,0,0,13);satin.addColorStop(0,'#ffe1e9');satin.addColorStop(.55,'#ec9eb8');satin.addColorStop(1,'#bd668e');
-  const ribbon=()=>{g.fillStyle=satin;g.fill();g.strokeStyle='#a65d83';g.lineWidth=.7;g.stroke()};
+  const satin=g.createRadialGradient(-3,-5,.4,0,0,13);satin.addColorStop(0,'#fddadf');satin.addColorStop(.55,'#febfc7');satin.addColorStop(1,'#faa2ac');
+  const ribbon=()=>{g.fillStyle=satin;g.fill();g.strokeStyle='#d98794';g.lineWidth=.7;g.stroke()};
   for(const side of [-1,1]){g.save();g.scale(side,1);
    g.beginPath();g.moveTo(0,1);g.quadraticCurveTo(3,4,6.7,12.3);g.lineTo(2.5,10.3);g.lineTo(.4,13.6);g.quadraticCurveTo(-.4,7,-2.1,2.1);g.closePath();ribbon();
    g.beginPath();g.moveTo(0,-1.1);g.bezierCurveTo(3,-4.9,10.3,-7.5,11.3,-3.8);g.bezierCurveTo(12.1,0.1,10.8,5,7.1,4.4);g.quadraticCurveTo(3.6,3.9,0,1.1);g.closePath();ribbon();
-   g.beginPath();g.moveTo(2,-.5);g.quadraticCurveTo(6,-3.1,8.5,-2.8);g.strokeStyle='rgba(255,239,245,.82)';g.lineWidth=.9;g.stroke();
-   g.beginPath();g.moveTo(2,.8);g.quadraticCurveTo(5.7,2.9,8.3,2.4);g.strokeStyle='#c67b9d';g.lineWidth=.65;g.stroke();g.restore();}
-  oval(0,0,3.2,3.7,'#edabc2',-.15);oval(-.7,-1.1,1.25,1.4,'#ffe1eb',-.2);g.restore();
+   g.beginPath();g.moveTo(2,-.5);g.quadraticCurveTo(6,-3.1,8.5,-2.8);g.strokeStyle='rgba(255,239,240,.88)';g.lineWidth=.9;g.stroke();
+   g.beginPath();g.moveTo(2,.8);g.quadraticCurveTo(5.7,2.9,8.3,2.4);g.strokeStyle='#df8d9b';g.lineWidth=.65;g.stroke();g.restore();}
+  oval(0,0,3.2,3.7,'#febfc7',-.15);oval(-.7,-1.1,1.25,1.4,'#fddadf',-.2);g.restore();
  }
  g.restore();
 }
